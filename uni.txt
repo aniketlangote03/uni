@@ -1,0 +1,285 @@
+# ====================================================================
+#     UNIVERSAL SAFE NOTEBOOK — WITH ALL 25 QUESTIONS + GRAPH OPTIONS
+# ====================================================================
+
+import pandas as pd
+import numpy as np
+from sklearn.datasets import make_classification, make_regression, make_blobs
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+
+
+# ====================================================================
+#                 STEP 1 — SELECT DATASET (UNCOMMENT YOUR Q)
+# ====================================================================
+
+# ---------------------- Q1: SVM Classification ----------------------
+# X, y = make_classification(n_samples=150, n_features=5, random_state=1)
+# df = pd.DataFrame(X, columns=[f"f{i}" for i in range(5)])
+# df["target"] = y
+
+# ---------------------- Q2: Decision Tree (Loan Default) ------------
+# X, y = make_classification(n_samples=150, n_features=4, random_state=2)
+# df = pd.DataFrame(X, columns=[f"f{i}" for i in range(4)])
+# df["target"] = y
+
+# ---------------------- Q3: KNN (Disease Classification) ------------
+# X, y = make_classification(n_samples=150, n_features=6, random_state=3)
+# df = pd.DataFrame(X, columns=[f"f{i}" for i in range(6)])
+# df["target"] = y
+
+# ---------------------- Q4: Naive Bayes (Spam) ----------------------
+# df = pd.DataFrame({
+#     "text":["Good","Bad","Excellent","Worst","Nice","Terrible"],
+#     "label":[1,0,1,0,1,0]
+# })
+
+# ---------------------- Q5: Sentiment (SVM/NB) ----------------------
+# df = pd.DataFrame({
+#     "text":["Amazing","Bad","Good","Terrible","Awesome","Worst"],
+#     "label":[1,0,1,0,1,0]
+# })
+
+# ---------------------- Q6: Linear Regression (House Price) ---------
+# X, y = make_regression(n_samples=150, n_features=4, noise=10)
+# df = pd.DataFrame(X, columns=[f"f{i}" for i in range(4)])
+# df["target"] = y
+
+# ---------------------- Q7: Churn Logistic Regression ---------------
+# X, y = make_classification(n_samples=150, n_features=5)
+# df = pd.DataFrame(X, columns=[f"f{i}" for i in range(5)])
+# df["target"] = y
+
+# ---------------------- Q8: Stock Price Regression ------------------
+# X, y = make_regression(n_samples=150, n_features=3, noise=5)
+# df = pd.DataFrame(X, columns=["open","high","low"])
+# df["target"] = y
+
+# ---------------------- Q9: Crop Yield Regression -------------------
+# X, y = make_regression(n_samples=150, n_features=3, noise=8)
+# df = pd.DataFrame(X, columns=["rain","temp","soil"])
+# df["target"] = y
+
+# ---------------------- Q10: Heart Disease Logistic Regression -------
+# X, y = make_classification(n_samples=150, n_features=5)
+# df = pd.DataFrame(X, columns=[f"f{i}" for i in range(5)])
+# df["target"] = y
+
+# ---------------------- Q11: Fraud Detection (RandomForest) ---------
+# X, y = make_classification(n_samples=150, n_features=6, weights=[0.9,0.1])
+# df = pd.DataFrame(X, columns=[f"f{i}" for i in range(6)])
+# df["target"] = y
+
+# ---------------------- Q12: Employee Attrition ---------------------
+# X, y = make_classification(n_samples=150, n_features=6)
+# df = pd.DataFrame(X, columns=[f"f{i}" for i in range(6)])
+# df["target"] = y
+
+# ---------------------- Q13: Air Quality Classification -------------
+# X, y = make_classification(n_samples=150, n_features=4)
+# df = pd.DataFrame(X, columns=[f"f{i}" for i in range(4)])
+# df["target"] = y
+
+# ---------------------- Q14: Product Recommendation -----------------
+# df = pd.DataFrame({
+#     "user":[1,1,2,2,3,3],
+#     "item":[101,102,101,103,102,104],
+#     "rating":[5,3,4,2,5,4]
+# })
+
+# ---------------------- Q15: Customer Segmentation (K-means) --------
+# X, y = make_blobs(n_samples=150, centers=3, n_features=2)
+# df = pd.DataFrame(X, columns=["f1","f2"])
+
+# ---------------------- Q16: Document Clustering --------------------
+# df = pd.DataFrame({
+#     "text":["AI is good","Machine learning","Deep learning","Bad movie","Worst food"]
+# })
+
+# ---------------------- Q17: Image Compression (K-means) ------------
+# X, y = make_blobs(n_samples=150, centers=3, n_features=3)
+# df = pd.DataFrame(X, columns=["r","g","b"])
+
+# ---------------------- Q18: Traffic Pattern Clustering -------------
+# X, y = make_blobs(n_samples=150, centers=4, n_features=2)
+# df = pd.DataFrame(X, columns=["speed","density"])
+
+# ---------------------- Q19: Market Basket (Apriori) ----------------
+# df = pd.DataFrame({
+#     "bread":[1,0,1,1,0],
+#     "milk":[1,1,0,1,1],
+#     "eggs":[0,1,1,0,1],
+#     "butter":[1,0,1,0,0]
+# })
+
+# ---------------------- Q20/Q21/Q23: Basket Patterns ----------------
+# df = pd.DataFrame({...})
+
+# ---------------------- Q22: Course Recommendation ------------------
+# df = pd.DataFrame({...})
+
+# ---------------------- Q24: Predictive Maintenance -----------------
+# X, y = make_classification(n_samples=150, n_features=6)
+# df = pd.DataFrame(X, columns=[f"f{i}" for i in range(6)])
+# df["target"] = y
+
+# ---------------------- Q25: Healthcare Personalization -------------
+# X, y = make_blobs(n_samples=150, centers=3, n_features=2)
+# df = pd.DataFrame(X, columns=["f1","f2"])
+
+
+
+# ====================================================================
+#                 BASIC DATA INFO (ALWAYS RUN)
+# ====================================================================
+
+print(df.head())
+print(df.shape)
+print(df.describe())
+print(df.info())
+
+
+
+# ====================================================================
+#                 STEP 2 — TRAIN/TEST SPLIT
+# ====================================================================
+
+if "target" in df.columns:
+    from sklearn.model_selection import train_test_split
+    X = df.drop("target", axis=1)
+    y = df["target"]
+    X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2)
+
+
+
+# ====================================================================
+#                 STEP 3 — SELECT MODEL
+# ====================================================================
+
+# ---------------------- Q1: SVM ----------------------
+# from sklearn.svm import SVC
+# model = SVC()
+
+# ---------------------- Q2: Decision Tree ---------------------------
+# from sklearn.tree import DecisionTreeClassifier
+# model = DecisionTreeClassifier()
+
+# ---------------------- Q3: KNN -----------------------
+# from sklearn.neighbors import KNeighborsClassifier
+# model = KNeighborsClassifier()
+
+# ---------------------- Q4/Q5: NAIVE BAYES (text) ----
+# from sklearn.naive_bayes import MultinomialNB
+# model = MultinomialNB()
+
+# ---------------------- Q6: Linear Regression --------
+# from sklearn.linear_model import LinearRegression
+# model = LinearRegression()
+
+# ---------------------- Q7/Q10: Logistic Regression --
+# from sklearn.linear_model import LogisticRegression
+# model = LogisticRegression()
+
+# ---------------------- Q11–Q13: Random Forest -------
+# from sklearn.ensemble import RandomForestClassifier
+# model = RandomForestClassifier()
+
+# ---------------------- Q15/Q17/Q18: K-Means ---------
+# from sklearn.cluster import KMeans
+# model = KMeans(n_clusters=3)
+
+# ---------------------- Q14/Q22: Recommendation ------
+# print(df.groupby("item")["rating"].mean())
+
+# ---------------------- Q19/Q20/Q21/Q23: Apriori -----
+# from mlxtend.frequent_patterns import apriori, association_rules
+# freq = apriori(df, min_support=0.5, use_colnames=True)
+# rules = association_rules(freq, metric="lift", min_threshold=1)
+# print(freq)
+# print(rules)
+
+
+
+# ====================================================================
+#                 STEP 4 — TRAIN + GRAPH OPTIONS
+# ====================================================================
+
+if "target" in df.columns:
+    model.fit(X_train, y_train)
+    y_pred = model.predict(X_test)
+
+    # =================================================================
+    #   ⭐⭐ CLASSIFICATION GRAPHS (Q1, Q2, Q3, Q7, Q10, Q11–13) ⭐⭐
+    # =================================================================
+
+    # ----------- ALWAYS PRINT ACCURACY (classification) -----------
+    from sklearn.metrics import accuracy_score, confusion_matrix
+    print("Accuracy:", accuracy_score(y_test, y_pred))
+
+    # ----------- CONFUSION MATRIX (USE IN Q1, Q2, Q3, Q7, Q10, Q11–13) -----------
+    # sns.heatmap(confusion_matrix(y_test, y_pred), annot=True, cmap="Blues")
+    # plt.title("Confusion Matrix")
+    # plt.show()
+
+    # ----------- DECISION TREE DIAGRAM (ONLY FOR Q2) -----------
+    # from sklearn import tree
+    # plt.figure(figsize=(12,8))
+    # tree.plot_tree(model, filled=True, feature_names=X.columns)
+    # plt.title("Decision Tree Diagram (Q2)")
+    # plt.show()
+
+    # ----------- SAMPLE PREDICTION (USE IN Q1–Q13 classification) -----------
+    # sample = X_test.iloc[0].values.reshape(1,-1)
+    # print("Sample Prediction:", model.predict(sample))
+
+
+
+    # =================================================================
+    #   ⭐⭐ REGRESSION GRAPHS (Q6, Q8, Q9) ⭐⭐
+    # =================================================================
+
+    # ----------- ACTUAL vs PREDICTED SCATTER PLOT (Regression only) -----------
+    # plt.scatter(y_test, y_pred)
+    # plt.xlabel("Actual")
+    # plt.ylabel("Predicted")
+    # plt.title("Actual vs Predicted (Q6/Q8/Q9)")
+    # plt.show()
+
+
+
+# ====================================================================
+#                 ⭐⭐ CLUSTERING GRAPHS (Q15, Q17, Q18) ⭐⭐
+# ====================================================================
+
+if "target" not in df.columns:
+    labels = model.fit_predict(df)
+
+    # ----------- CLUSTER SCATTER PLOT (Q15/Q17/Q18) -----------
+    # plt.scatter(df.iloc[:,0], df.iloc[:,1], c=labels)
+    # plt.title("Cluster Visualization")
+    # plt.show()
+
+
+
+# ====================================================================
+#                 ⭐⭐ APRIORI GRAPH (Q19, Q20, Q21, Q23) ⭐⭐
+# ====================================================================
+
+# For apriori, uncomment model block above first.
+
+# ----------- SUPPORT BAR GRAPH -----------
+# freq['support'].plot(kind='bar')
+# plt.title("Frequent Itemset Support (Q19/Q20/Q21/Q23)")
+# plt.show()
+
+
+
+# ====================================================================
+#                 ⭐⭐ RECOMMENDATION GRAPH (Q14, Q22) ⭐⭐
+# ====================================================================
+
+# ----------- AVERAGE RATING BAR CHART -----------
+# df.groupby("item")["rating"].mean().plot(kind="bar")
+# plt.title("Item Popularity Chart (Q14/Q22)")
+# plt.show()
